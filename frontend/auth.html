@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giriş Yap / Kayıt Ol | TakıButik</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;">
+      <a href="index.html" class="navbar-brand">TakıButik</a>
+      <div class="navbar-actions">
+        <a href="index.html" class="nav-link" style="font-size:0.85rem;">← Ana Sayfaya Dön</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="auth-page">
+    <div class="auth-card">
+      <div style="text-align:center;margin-bottom:2rem;">
+        <div style="font-family:'Playfair Display',serif;color:#C9A84C;font-size:1.8rem;letter-spacing:2px;margin-bottom:0.5rem;">TakıButik</div>
+        <p style="color:rgba(245,240,232,0.4);font-size:0.85rem;">Hesabınıza giriş yapın veya yeni hesap oluşturun</p>
+      </div>
+
+      <div class="tab-buttons">
+        <button class="tab-btn active" id="loginTabBtn" onclick="switchAuthTab('login')">Giriş Yap</button>
+        <button class="tab-btn" id="registerTabBtn" onclick="switchAuthTab('register')">Kayıt Ol</button>
+      </div>
+
+      <div id="loginTab">
+        <div id="loginAlert"></div>
+        <div class="form-group">
+          <label class="form-label">Kullanıcı Adı</label>
+          <input type="text" class="form-input" id="loginUsername" placeholder="kullanıcı adınız" autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Şifre</label>
+          <div style="position:relative;">
+            <input type="password" class="form-input" id="loginPassword" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')handleLogin()">
+            <button onclick="togglePassword('loginPassword')" style="position:absolute;right:1rem;top:50%;transform:translateY(-50%);background:transparent;border:none;color:rgba(245,240,232,0.4);cursor:pointer;font-size:1rem;">👁</button>
+          </div>
+        </div>
+        <button class="btn-primary" style="width:100%;margin-bottom:1rem;" id="loginBtn" onclick="handleLogin()">Giriş Yap</button>
+        <p style="text-align:center;color:rgba(245,240,232,0.4);font-size:0.85rem;">
+          Hesabınız yok mu? <a href="#" onclick="switchAuthTab('register')" style="color:#C9A84C;">Kayıt olun</a>
+        </p>
+      </div>
+
+      <div id="registerTab" style="display:none;">
+        <div id="registerAlert"></div>
+        <div class="form-group">
+          <label class="form-label">Kullanıcı Adı</label>
+          <input type="text" class="form-input" id="regUsername" placeholder="kullanıcı adı seçin" autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label class="form-label">E-posta</label>
+          <input type="email" class="form-input" id="regEmail" placeholder="ornek@email.com" autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Şifre</label>
+          <div style="position:relative;">
+            <input type="password" class="form-input" id="regPassword" placeholder="en az 6 karakter" autocomplete="new-password">
+            <button onclick="togglePassword('regPassword')" style="position:absolute;right:1rem;top:50%;transform:translateY(-50%);background:transparent;border:none;color:rgba(245,240,232,0.4);cursor:pointer;font-size:1rem;">👁</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Şifre Tekrar</label>
+          <input type="password" class="form-input" id="regPasswordConfirm" placeholder="şifrenizi tekrar girin" autocomplete="new-password" onkeydown="if(event.key==='Enter')handleRegister()">
+        </div>
+        <button class="btn-primary" style="width:100%;margin-bottom:1rem;" id="registerBtn" onclick="handleRegister()">Hesap Oluştur</button>
+        <p style="text-align:center;color:rgba(245,240,232,0.4);font-size:0.85rem;">
+          Zaten hesabınız var mı? <a href="#" onclick="switchAuthTab('login')" style="color:#C9A84C;">Giriş yapın</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    function switchAuthTab(tab) {
+      const loginTab = document.getElementById('loginTab');
+      const registerTab = document.getElementById('registerTab');
+      const loginBtn = document.getElementById('loginTabBtn');
+      const registerBtn = document.getElementById('registerTabBtn');
+
+      if (tab === 'login') {
+        loginTab.style.display = 'block';
+        registerTab.style.display = 'none';
+        loginBtn.classList.add('active');
+        registerBtn.classList.remove('active');
+      } else {
+        loginTab.style.display = 'none';
+        registerTab.style.display = 'block';
+        loginBtn.classList.remove('active');
+        registerBtn.classList.add('active');
+      }
+    }
+
+    function togglePassword(inputId) {
+      const input = document.getElementById(inputId);
+      if (!input) return;
+      input.type = input.type === 'password' ? 'text' : 'password';
+    }
+
+    function showAuthAlert(containerId, message, type = 'danger') {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      container.innerHTML = `<div class="${type === 'success' ? 'success-alert' : 'danger-alert'}" style="margin-bottom:1.5rem;">${message}</div>`;
+    }
+
+    function clearAlert(containerId) {
+      const container = document.getElementById(containerId);
+      if (container) container.innerHTML = '';
+    }
+
+    function setLoading(btnId, loading) {
+      const btn = document.getElementById(btnId);
+      if (!btn) return;
+      btn.disabled = loading;
+      btn.textContent = loading ? 'Lütfen bekleyin...' : (btnId === 'loginBtn' ? 'Giriş Yap' : 'Hesap Oluştur');
+    }
+
+    async function handleLogin() {
+      clearAlert('loginAlert');
+      const username = document.getElementById('loginUsername').value.trim();
+      const password = document.getElementById('loginPassword').value;
+
+      if (!username || !password) {
+        showAuthAlert('loginAlert', 'Lütfen tüm alanları doldurun.');
+        return;
+      }
+
+      setLoading('loginBtn', true);
+      try {
+        await AuthManager.login(username, password);
+        const params = new URLSearchParams(window.location.search);
+        const redirect = params.get('redirect');
+        if (redirect === 'checkout') {
+          window.location.href = 'checkout.html';
+        } else if (AuthManager.isAdmin()) {
+          window.location.href = 'admin.html';
+        } else {
+          window.location.href = 'index.html';
+        }
+      } catch (e) {
+        showAuthAlert('loginAlert', e.message || 'Giriş başarısız. Kullanıcı adı veya şifre hatalı.');
+        setLoading('loginBtn', false);
+      }
+    }
+
+    async function handleRegister() {
+      clearAlert('registerAlert');
+      const username = document.getElementById('regUsername').value.trim();
+      const email = document.getElementById('regEmail').value.trim();
+      const password = document.getElementById('regPassword').value;
+      const passwordConfirm = document.getElementById('regPasswordConfirm').value;
+
+      if (!username || !email || !password || !passwordConfirm) {
+        showAuthAlert('registerAlert', 'Lütfen tüm alanları doldurun.');
+        return;
+      }
+
+      if (!/\S+@\S+\.\S+/.test(email)) {
+        showAuthAlert('registerAlert', 'Geçerli bir e-posta adresi girin.');
+        return;
+      }
+
+      if (password.length < 6) {
+        showAuthAlert('registerAlert', 'Şifre en az 6 karakter olmalıdır.');
+        return;
+      }
+
+      if (password !== passwordConfirm) {
+        showAuthAlert('registerAlert', 'Şifreler eşleşmiyor.');
+        return;
+      }
+
+      setLoading('registerBtn', true);
+      try {
+        await AuthManager.register(username, email, password);
+        showAuthAlert('registerAlert', 'Hesabınız başarıyla oluşturuldu! Yönlendiriliyorsunuz...', 'success');
+        setTimeout(() => { window.location.href = 'index.html'; }, 1500);
+      } catch (e) {
+        showAuthAlert('registerAlert', e.message || 'Kayıt başarısız. Lütfen tekrar deneyin.');
+        setLoading('registerBtn', false);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (AuthManager.isLoggedIn()) {
+        window.location.href = 'index.html';
+      }
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('tab') === 'register') {
+        switchAuthTab('register');
+      }
+    });
+  </script>
+</body>
+</html>

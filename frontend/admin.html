@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel | TakıButik</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <style>
+    body { background: #0A0A0A; }
+    .admin-sidebar { background: #0D0D0D; }
+    .admin-logo { font-family: 'Playfair Display', serif; color: #C9A84C; font-size: 1.4rem; padding: 1.5rem 1.5rem 2rem; border-bottom: 1px solid rgba(201,168,76,0.15); margin-bottom: 1rem; letter-spacing: 2px; }
+    .admin-logo span { display: block; font-size: 0.7rem; color: rgba(245,240,232,0.3); letter-spacing: 2px; text-transform: uppercase; font-family: 'Inter', sans-serif; margin-top: 0.25rem; }
+    .admin-nav-section { padding: 0.5rem 1.5rem; color: rgba(245,240,232,0.25); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 2px; margin-top: 1rem; margin-bottom: 0.25rem; }
+    .tab-section { display: none; }
+    .tab-section.active { display: block; }
+    .table-wrapper { background: #1A1A1A; border: 1px solid rgba(201,168,76,0.1); border-radius: 4px; overflow: hidden; overflow-x: auto; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width: 768px) { .form-row { grid-template-columns: 1fr; } }
+    .admin-action-btn { background: transparent; border: 1px solid rgba(201,168,76,0.3); color: #C9A84C; padding: 0.3rem 0.75rem; border-radius: 4px; cursor: pointer; font-size: 0.8rem; transition: all 0.2s; }
+    .admin-action-btn:hover { background: rgba(201,168,76,0.1); }
+    .admin-action-btn.danger { border-color: rgba(244,67,54,0.4); color: #f44336; }
+    .admin-action-btn.danger:hover { background: rgba(244,67,54,0.1); }
+  </style>
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="admin-logo">TakıButik <span>Yönetim Paneli</span></div>
+      <div class="admin-nav-section">Genel</div>
+      <a class="admin-nav-item active" onclick="showSection('dashboard')">📊 Dashboard</a>
+      <div class="admin-nav-section">Katalog</div>
+      <a class="admin-nav-item" onclick="showSection('products')">💎 Ürünler</a>
+      <a class="admin-nav-item" onclick="showSection('categories')">📂 Kategoriler</a>
+      <div class="admin-nav-section">Satış</div>
+      <a class="admin-nav-item" onclick="showSection('orders')">📦 Siparişler</a>
+      <a class="admin-nav-item" onclick="showSection('payments')">💳 Ödemeler</a>
+      <div class="admin-nav-section">CRM</div>
+      <a class="admin-nav-item" onclick="showSection('customers')">👥 Müşteriler</a>
+      <a class="admin-nav-item" onclick="showSection('suppliers')">🏭 Tedarikçiler</a>
+      <div style="position:absolute;bottom:1.5rem;left:0;right:0;padding:0 1.5rem;">
+        <a href="index.html" style="display:flex;align-items:center;gap:0.75rem;color:rgba(245,240,232,0.4);font-size:0.85rem;text-decoration:none;padding:0.75rem 0;border-top:1px solid rgba(255,255,255,0.05);">← Mağazaya Dön</a>
+      </div>
+    </aside>
+
+    <main class="admin-content">
+
+      <section class="tab-section active" id="section-dashboard">
+        <div class="admin-header">
+          <div>
+            <h1 style="font-family:'Playfair Display',serif;color:#F5F0E8;font-size:1.8rem;">Dashboard</h1>
+            <p style="color:rgba(245,240,232,0.4);font-size:0.85rem;margin-top:0.25rem;">Hoş geldiniz, yöneticim ✦</p>
+          </div>
+          <span style="color:rgba(245,240,232,0.4);font-size:0.85rem;" id="dashboardDate"></span>
+        </div>
+
+        <div class="stats-grid" id="statsGrid">
+          <div class="stat-card"><div class="stat-value" id="statProducts">—</div><div class="stat-label">Toplam Ürün</div></div>
+          <div class="stat-card"><div class="stat-value" id="statOrders">—</div><div class="stat-label">Toplam Sipariş</div></div>
+          <div class="stat-card"><div class="stat-value" id="statCustomers">—</div><div class="stat-label">Müşteri</div></div>
+          <div class="stat-card"><div class="stat-value" id="statRevenue">—</div><div class="stat-label">Toplam Ciro</div></div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;" id="dashboardGrids">
+          <div style="background:#1A1A1A;border:1px solid rgba(201,168,76,0.1);border-radius:4px;padding:1.5rem;">
+            <h3 style="font-family:'Playfair Display',serif;color:#F5F0E8;margin-bottom:1.5rem;font-size:1.1rem;">Son Siparişler</h3>
+            <div id="recentOrders"><div class="loading-spinner"></div></div>
+          </div>
+          <div style="background:#1A1A1A;border:1px solid rgba(201,168,76,0.1);border-radius:4px;padding:1.5rem;">
+            <h3 style="font-family:'Playfair Display',serif;color:#F5F0E8;margin-bottom:1.5rem;font-size:1.1rem;">En İyi Müşteriler</h3>
+            <div id="topCustomers"><div class="loading-spinner"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-section" id="section-products">
+        <div class="admin-header">
+          <div>
+            <h1 style="font-family:'Playfair Display',serif;color:#F5F0E8;font-size:1.8rem;">Ürünler</h1>
+            <p style="color:rgba(245,240,232,0.4);font-size:0.85rem;margin-top:0.25rem;">Ürün kataloğunu yönetin</p>
+          </div>
+          <button class="btn-primary" onclick="openProductModal()">+ Yeni Ürün</button>
+        </div>
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead><tr><th>ID</th><th>Ürün Adı</th><th>Kategori</th><th>Marka</th><th>Fiyat</th><th>Stok</th><th>İşlem</th></tr></thead>
+            <tbody id="productsTableBody"><tr><td colspan="7" style="text-align:center;padding:2rem;"><div class="loading-spinner" style="margin:0 auto;"></div></td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="tab-section" id="section-categories">
+        <div class="admin-header">
+          <div>
+            <h1 style="font-family:'Playfair Display',serif;color:#F5F0E8;font-size:1.8rem;">Kategoriler</h1>
+          </div>
+        </div>
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead><tr><th>ID</th><th>Kategori Adı</th><th>Ürün Sayısı</th></tr></thead>
+            <tbody id="categoriesTableBody"><tr><td colspan="3" style="text-align:center;padding:2rem;"><div class="loading-spinner" style="margin:0 auto;"></div></td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="tab-section" id="section-orders">
+        <div class="admin-header">
+          <div>
+            <h1 style="font-family:'Playfair Display',serif;color:#F5F0E8;font-size:1.8rem;">Siparişler</h1>
+            <p style="color:rgba(245,240,232,0.4);font-size:0.85rem;margin-top:0.25rem;">Tüm siparişleri görüntüleyin ve yönetin</p>
+          </div>
+        </div>
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead><tr><th>Sipariş ID</th><th>Müşteri</th><th>Tarih</th><th>Tutar</th><th>Durum</th><th>İşlem</th></tr></thead>
+            <tbody id="ordersTableBody"><tr><td colspan="6" style="text-align:center;padding:2rem;"><div class="loading-spinner" style="margin:0 auto;"></div></td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="tab-section" id="section-payments">
+        <div class="admin-header">
+          <div>
+            <h1 style="font-family:'Playfair Display',serif;color:#F5F0E8;font-size:1.8rem;">Ödemeler</h1>
+          </div>
+        </div>
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead><tr><th>Ödeme ID</th><th>Sipariş ID</th><th>Tutar</th><th>Yöntem</th><th>Durum</th><th>Tarih</th></tr></thead>
+            <tbody id="paymentsTableBody"><tr><td colspan="6" style="text-align:center;padding:2rem;"><div class="loading-spinner" style="margin:0 auto;"></div></td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="tab-section" id="section-customers">
+        <div class="admin-header">
+          <div>
+            <h1 style="font-family:'Playfair Display',serif;color:#F5F0E8;font-size:1.8rem;">Müşteriler</h1>
+            <p style="color:rgba(245,240,232,0.4);font-size:0.85rem;margin-top:0.25rem;">Müşteri veritabanı</p>
+          </div>
+          <button class="btn-primary" onclick="openCustomerModal()">+ Yeni Müşteri</button>
+        </div>
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead><tr><th>ID</th><th>Ad</th><th>E-posta</th><th>Telefon</th><th>Şehir</th><th>İşlem</th></tr></thead>
+            <tbody id="customersTableBody"><tr><td colspan="6" style="text-align:center;padding:2rem;"><div class="loading-spinner" style="margin:0 auto;"></div></td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="tab-section" id="section-suppliers">
+        <div class="admin-header">
+          <div>
+            <h1 style="font-family:'Playfair Display',serif;color:#F5F0E8;font-size:1.8rem;">Tedarikçiler</h1>
+          </div>
+          <button class="btn-primary" onclick="openSupplierModal()">+ Yeni Tedarikçi</button>
+        </div>
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead><tr><th>ID</th><th>Firma Adı</th><th>İletişim</th><th>E-posta</th><th>Telefon</th><th>İşlem</th></tr></thead>
+            <tbody id="suppliersTableBody"><tr><td colspan="6" style="text-align:center;padding:2rem;"><div class="loading-spinner" style="margin:0 auto;"></div></td></tr></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-overlay" id="productModal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid rgba(201,168,76,0.2);">
+        <h3 style="font-family:'Playfair Display',serif;color:#F5F0E8;" id="productModalTitle">Yeni Ürün</h3>
+        <button onclick="closeModal('productModal')" style="background:transparent;border:none;color:rgba(245,240,232,0.5);font-size:1.5rem;cursor:pointer;">×</button>
+      </div>
+      <div id="productModalAlert"></div>
+      <input type="hidden" id="productId">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Ürün Adı</label>
+          <input type="text" class="form-input" id="productName" placeholder="Ürün adı">
+        </div>
+        <div class="form-group">
+          <label class="form-label">SKU</label>
+          <input type="text" class="form-input" id="productSku" placeholder="ALT-KLY-001">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Fiyat (₺)</label>
+          <input type="number" class="form-input" id="productPrice" placeholder="0.00" step="0.01" min="0">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Stok Miktarı</label>
+          <input type="number" class="form-input" id="productStock" placeholder="0" min="0">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Kategori ID</label>
+          <input type="number" class="form-input" id="productCategoryId" placeholder="1">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Marka ID</label>
+          <input type="number" class="form-input" id="productBrandId" placeholder="1">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Görsel URL</label>
+        <input type="url" class="form-input" id="productImageUrl" placeholder="https://...">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Açıklama</label>
+        <textarea class="form-input" id="productDescription" rows="3" style="resize:vertical;" placeholder="Ürün açıklaması..."></textarea>
+      </div>
+      <div style="display:flex;gap:0.75rem;justify-content:flex-end;margin-top:1rem;">
+        <button class="btn-ghost" onclick="closeModal('productModal')">İptal</button>
+        <button class="btn-primary" id="productSaveBtn" onclick="saveProduct()">Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="customerModal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid rgba(201,168,76,0.2);">
+        <h3 style="font-family:'Playfair Display',serif;color:#F5F0E8;" id="customerModalTitle">Yeni Müşteri</h3>
+        <button onclick="closeModal('customerModal')" style="background:transparent;border:none;color:rgba(245,240,232,0.5);font-size:1.5rem;cursor:pointer;">×</button>
+      </div>
+      <div id="customerModalAlert"></div>
+      <input type="hidden" id="customerId">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Ad</label>
+          <input type="text" class="form-input" id="customerFirstName" placeholder="Ad">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Soyad</label>
+          <input type="text" class="form-input" id="customerLastName" placeholder="Soyad">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">E-posta</label>
+        <input type="email" class="form-input" id="customerEmail" placeholder="email@ornek.com">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Telefon</label>
+          <input type="tel" class="form-input" id="customerPhone" placeholder="05xx xxx xx xx">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Şehir</label>
+          <input type="text" class="form-input" id="customerCity" placeholder="İstanbul">
+        </div>
+      </div>
+      <div style="display:flex;gap:0.75rem;justify-content:flex-end;margin-top:1rem;">
+        <button class="btn-ghost" onclick="closeModal('customerModal')">İptal</button>
+        <button class="btn-primary" id="customerSaveBtn" onclick="saveCustomer()">Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="supplierModal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid rgba(201,168,76,0.2);">
+        <h3 style="font-family:'Playfair Display',serif;color:#F5F0E8;" id="supplierModalTitle">Yeni Tedarikçi</h3>
+        <button onclick="closeModal('supplierModal')" style="background:transparent;border:none;color:rgba(245,240,232,0.5);font-size:1.5rem;cursor:pointer;">×</button>
+      </div>
+      <div id="supplierModalAlert"></div>
+      <input type="hidden" id="supplierId">
+      <div class="form-group">
+        <label class="form-label">Firma Adı</label>
+        <input type="text" class="form-input" id="supplierName" placeholder="Firma adı">
+      </div>
+      <div class="form-group">
+        <label class="form-label">İletişim Kişisi</label>
+        <input type="text" class="form-input" id="supplierContact" placeholder="Ad Soyad">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">E-posta</label>
+          <input type="email" class="form-input" id="supplierEmail" placeholder="email@firma.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Telefon</label>
+          <input type="tel" class="form-input" id="supplierPhone" placeholder="0212 xxx xx xx">
+        </div>
+      </div>
+      <div style="display:flex;gap:0.75rem;justify-content:flex-end;margin-top:1rem;">
+        <button class="btn-ghost" onclick="closeModal('supplierModal')">İptal</button>
+        <button class="btn-primary" id="supplierSaveBtn" onclick="saveSupplier()">Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TakıButik ürün koleksiyonu — Altın, gümüş, pırlanta takılar">
+  <meta name="referrer" content="no-referrer-when-downgrade">
+  <title>Koleksiyonlar | TakıButik</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;">
+      <a href="index.html" class="navbar-brand">TakıButik</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="nav-link">Ana Sayfa</a></li>
+        <li><a href="products.html" class="nav-link" style="color:#C9A84C;">Koleksiyonlar</a></li>
+        <li><a href="products.html" class="nav-link">Ürünler</a></li>
+      </ul>
+      <div class="navbar-actions">
+        <div id="authNav"></div>
+        <button class="btn-ghost" id="cartBtn" onclick="CartManager.openCart()" style="position:relative;padding:0.5rem 1rem;">
+          🛒 <span id="cartCount" style="background:#C9A84C;color:#0D0D0D;border-radius:50%;padding:0.1rem 0.4rem;font-size:0.75rem;font-weight:600;margin-left:0.25rem;">0</span>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Menü"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="nav-mobile-menu" id="mobileMenu">
+      <a href="index.html" class="nav-link">Ana Sayfa</a>
+      <a href="products.html" class="nav-link">Koleksiyonlar</a>
+    </div>
+  </nav>
+
+  <div class="page-hero">
+    <div class="container">
+      <h1 style="font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,4rem);color:#F5F0E8;margin-bottom:0.5rem;">Koleksiyonlarımız</h1>
+      <p style="color:#C9A84C;font-size:0.85rem;letter-spacing:3px;text-transform:uppercase;">El işçiliğiyle üretilen takılar</p>
+    </div>
+  </div>
+
+  <div id="mobileFilterToggle" style="display:none;padding:1rem 2rem;background:#111;border-bottom:1px solid rgba(201,168,76,0.1);">
+    <button class="btn-ghost" style="width:100%;" onclick="toggleMobileFilter()">⚙ Filtreleri Göster/Gizle</button>
+  </div>
+
+  <div class="products-page-layout">
+    <aside class="filter-sidebar" id="filterSidebar">
+      <h3 class="filter-title">Filtrele</h3>
+
+      <div style="margin-bottom:2rem;">
+        <div class="search-bar">
+          <input type="text" class="search-input" placeholder="Ürün ara..." id="searchInput" onkeydown="if(event.key==='Enter')applyFilters()">
+          <button class="search-btn" onclick="applyFilters()">🔍</button>
+        </div>
+      </div>
+
+      <div style="margin-bottom:2rem;">
+        <label class="filter-label">Kategori</label>
+        <div class="filter-radio"><label><input type="radio" name="category" value=""> Tümü</label></div>
+        <div class="filter-radio"><label><input type="radio" name="category" value="1"> 📿 Kolye</label></div>
+        <div class="filter-radio"><label><input type="radio" name="category" value="2"> 💍 Yüzük</label></div>
+        <div class="filter-radio"><label><input type="radio" name="category" value="3"> ✨ Küpe</label></div>
+        <div class="filter-radio"><label><input type="radio" name="category" value="4"> ⌚ Bileklik</label></div>
+        <div class="filter-radio"><label><input type="radio" name="category" value="5"> 🎁 Set</label></div>
+      </div>
+
+      <div style="margin-bottom:2rem;">
+        <label class="filter-label">Fiyat Aralığı</label>
+        <div style="display:flex;gap:0.5rem;align-items:center;">
+          <input type="number" id="minPrice" placeholder="Min ₺" style="width:90px;background:#1A1A1A;border:1px solid rgba(201,168,76,0.2);color:#F5F0E8;padding:0.5rem;outline:none;border-radius:4px;font-size:0.9rem;">
+          <span style="color:rgba(245,240,232,0.3);">—</span>
+          <input type="number" id="maxPrice" placeholder="Max ₺" style="width:90px;background:#1A1A1A;border:1px solid rgba(201,168,76,0.2);color:#F5F0E8;padding:0.5rem;outline:none;border-radius:4px;font-size:0.9rem;">
+        </div>
+      </div>
+
+      <div style="margin-bottom:2rem;">
+        <label class="filter-label">Marka</label>
+        <div class="filter-checkbox"><label><input type="checkbox" class="brand-cb" value="1"> AltınÇağ</label></div>
+        <div class="filter-checkbox"><label><input type="checkbox" class="brand-cb" value="2"> GümüşSanat</label></div>
+        <div class="filter-checkbox"><label><input type="checkbox" class="brand-cb" value="3"> DiamondLux</label></div>
+        <div class="filter-checkbox"><label><input type="checkbox" class="brand-cb" value="4"> PearlBay</label></div>
+      </div>
+
+      <div style="margin-bottom:2rem;">
+        <label class="filter-label">Stok Durumu</label>
+        <div class="filter-checkbox"><label><input type="checkbox" id="inStockOnly"> Yalnızca stokta olanlar</label></div>
+      </div>
+
+      <button class="btn-primary" style="width:100%;margin-bottom:0.75rem;" onclick="applyFilters()">Filtrele</button>
+      <button class="btn-ghost" style="width:100%;" onclick="resetFilters()">Temizle</button>
+    </aside>
+
+    <main class="products-main">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem;">
+        <div class="product-count" id="productCount">Ürünler yükleniyor...</div>
+        <select class="sort-select" id="sortSelect" onchange="sortAndRender()">
+          <option value="default">Varsayılan Sıralama</option>
+          <option value="price-asc">Fiyat: Düşükten Yükseğe</option>
+          <option value="price-desc">Fiyat: Yüksekten Düşüğe</option>
+          <option value="name-asc">İsim: A-Z</option>
+          <option value="name-desc">İsim: Z-A</option>
+          <option value="newest">En Yeniler</option>
+        </select>
+      </div>
+      <div class="products-grid" id="productsGrid"></div>
+      <div id="paginationContainer"></div>
+    </main>
+  </div>
+
+  <footer class="footer" style="margin-top:4rem;">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© 2024 TakıButik. Tüm hakları saklıdır.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="cart-overlay" id="cartOverlay" onclick="CartManager.closeCart()"></div>
+  <div class="cart-sidebar" id="cartSidebar">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem;padding-bottom:1rem;border-bottom:1px solid rgba(201,168,76,0.2);">
+      <h3 style="font-family:'Playfair Display',serif;color:#F5F0E8;font-size:1.3rem;">Sepetim</h3>
+      <button onclick="CartManager.closeCart()" style="background:transparent;border:none;color:rgba(245,240,232,0.5);font-size:1.5rem;cursor:pointer;">×</button>
+    </div>
+    <div id="cartItems"></div>
+    <div id="cartFooter"></div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/products.js"></script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TakıButik — Türkiye'nin en zarif takı butiği. 14 ayar altın, gümüş, pırlanta ve inci koleksiyonları.">
+  <meta name="referrer" content="no-referrer-when-downgrade">
+  <meta property="og:title" content="TakıButik — Zarafeti Hisset">
+  <meta property="og:description" content="Her takı, bir hikaye anlatır.">
+  <title>TakıButik — Zarafeti Hisset</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;">
+      <a href="index.html" class="navbar-brand">TakıButik</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="nav-link" style="color:#C9A84C;">Ana Sayfa</a></li>
+        <li><a href="products.html" class="nav-link">Koleksiyonlar</a></li>
+        <li><a href="products.html" class="nav-link">Ürünler</a></li>
+        <li><a href="#about" class="nav-link">Hakkımızda</a></li>
+      </ul>
+      <div class="navbar-actions">
+        <div id="authNav"></div>
+        <button class="btn-ghost" id="cartBtn" onclick="CartManager.openCart()" style="position:relative;padding:0.5rem 1rem;">
+          🛒 <span id="cartCount" style="background:#C9A84C;color:#0D0D0D;border-radius:50%;padding:0.1rem 0.4rem;font-size:0.75rem;font-weight:600;margin-left:0.25rem;">0</span>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Menü">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="nav-mobile-menu" id="mobileMenu">
+      <a href="index.html" class="nav-link">Ana Sayfa</a>
+      <a href="products.html" class="nav-link">Koleksiyonlar</a>
+      <a href="products.html" class="nav-link">Ürünler</a>
+      <a href="#about" class="nav-link">Hakkımızda</a>
+    </div>
+  </nav>
+
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <p class="hero-subtitle">Yeni Koleksiyon 2024</p>
+      <h1 class="hero-title">Zarafeti<br><em>Hisset</em></h1>
+      <p class="hero-description">Her takı, bir hikaye anlatır. En özel anlarınız için tasarlanmış, el işçiliğiyle üretilmiş koleksiyonlarımızı keşfedin.</p>
+      <div class="hero-buttons">
+        <a href="products.html" class="btn-primary">Koleksiyonu Keşfet</a>
+        <a href="#categories" class="btn-secondary">Kategoriler</a>
+      </div>
+    </div>
+    <div class="hero-scroll-indicator">↓</div>
+  </section>
+
+  <section class="section" id="categories">
+    <div class="container">
+      <h2 class="section-title">Kategoriler</h2>
+      <div class="category-grid">
+        <div class="category-card" onclick="navigateToCategory(1)">
+          <div class="category-icon">📿</div>
+          <div class="category-name">Kolye</div>
+        </div>
+        <div class="category-card" onclick="navigateToCategory(2)">
+          <div class="category-icon">💍</div>
+          <div class="category-name">Yüzük</div>
+        </div>
+        <div class="category-card" onclick="navigateToCategory(3)">
+          <div class="category-icon">✨</div>
+          <div class="category-name">Küpe</div>
+        </div>
+        <div class="category-card" onclick="navigateToCategory(4)">
+          <div class="category-icon">⌚</div>
+          <div class="category-name">Bileklik</div>
+        </div>
+        <div class="category-card" onclick="navigateToCategory(5)">
+          <div class="category-icon">🎁</div>
+          <div class="category-name">Set</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:#111;">
+    <div class="container">
+      <h2 class="section-title">Yeni Gelenler</h2>
+      <div class="products-grid" id="newArrivalsGrid"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Çok Satanlar</h2>
+      <div class="products-grid" id="bestsellersGrid"></div>
+      <div style="text-align:center;margin-top:3rem;">
+        <a href="products.html" class="btn-secondary">Tüm Ürünleri Gör</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:#111;">
+    <div class="container">
+      <h2 class="section-title">Markalarımız</h2>
+      <div class="brands-grid">
+        <div class="brand-badge">AltınÇağ</div>
+        <div class="brand-badge">GümüşSanat</div>
+        <div class="brand-badge">DiamondLux</div>
+        <div class="brand-badge">PearlBay</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="container">
+      <div class="about-section">
+        <div>
+          <p style="color:#C9A84C;font-size:0.85rem;letter-spacing:3px;text-transform:uppercase;margin-bottom:1rem;">Hakkımızda</p>
+          <h2 style="font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);color:#F5F0E8;margin-bottom:1.5rem;line-height:1.2;">Her Takı,<br><em>Bir Hikaye</em></h2>
+          <p style="color:rgba(245,240,232,0.6);line-height:1.8;margin-bottom:2rem;">TakıButik olarak, en özel anlarınıza eşlik edecek takıları özenle seçiyor ve sunuyoruz. Türk ve dünya markalarının en güzel eserlerini sizlerle buluşturuyoruz.</p>
+          <ul style="list-style:none;color:rgba(245,240,232,0.7);line-height:2.2;">
+            <li style="display:flex;align-items:center;gap:0.75rem;"><span style="color:#C9A84C;">✦</span> Sertifikalı değerli taşlar</li>
+            <li style="display:flex;align-items:center;gap:0.75rem;"><span style="color:#C9A84C;">✦</span> Ücretsiz kargo ve iade</li>
+            <li style="display:flex;align-items:center;gap:0.75rem;"><span style="color:#C9A84C;">✦</span> Özel hediye ambalajı</li>
+            <li style="display:flex;align-items:center;gap:0.75rem;"><span style="color:#C9A84C;">✦</span> 2 yıl garanti</li>
+          </ul>
+        </div>
+        <div class="about-decoration">💎</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:#111;padding:4rem 0;">
+    <div class="container" style="text-align:center;">
+      <p style="color:#C9A84C;font-size:0.85rem;letter-spacing:3px;text-transform:uppercase;margin-bottom:1rem;">Fırsatları Kaçırma</p>
+      <h2 style="font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3vw,2.5rem);color:#F5F0E8;margin-bottom:1rem;">Bültenimize Katıl</h2>
+      <p style="color:rgba(245,240,232,0.5);margin-bottom:2rem;max-width:400px;margin-left:auto;margin-right:auto;">Yeni koleksiyonlar, özel indirimler ve kampanyalar için e-posta listemize katılın.</p>
+      <div style="display:flex;gap:0.75rem;max-width:400px;margin:0 auto;flex-wrap:wrap;justify-content:center;">
+        <input type="email" class="newsletter-input" placeholder="E-posta adresiniz" id="newsletterEmail" style="flex:1;min-width:200px;">
+        <button class="btn-primary" style="padding:0.75rem 1.5rem;" onclick="handleNewsletter()">Kaydol</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">TakıButik</div>
+          <p class="footer-tagline">Her takı, bir hikaye anlatır.</p>
+          <div style="margin-top:1.5rem;display:flex;gap:1rem;">
+            <a href="#" style="color:rgba(245,240,232,0.4);font-size:1.2rem;text-decoration:none;transition:color 0.3s;" onmouseover="this.style.color='#C9A84C'" onmouseout="this.style.color='rgba(245,240,232,0.4)'">📘</a>
+            <a href="#" style="color:rgba(245,240,232,0.4);font-size:1.2rem;text-decoration:none;transition:color 0.3s;" onmouseover="this.style.color='#C9A84C'" onmouseout="this.style.color='rgba(245,240,232,0.4)'">📷</a>
+            <a href="#" style="color:rgba(245,240,232,0.4);font-size:1.2rem;text-decoration:none;transition:color 0.3s;" onmouseover="this.style.color='#C9A84C'" onmouseout="this.style.color='rgba(245,240,232,0.4)'">🐦</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-title">Kategoriler</div>
+          <ul class="footer-links">
+            <li><a href="products.html?category=1" class="footer-link">Kolye</a></li>
+            <li><a href="products.html?category=2" class="footer-link">Yüzük</a></li>
+            <li><a href="products.html?category=3" class="footer-link">Küpe</a></li>
+            <li><a href="products.html?category=4" class="footer-link">Bileklik</a></li>
+            <li><a href="products.html?category=5" class="footer-link">Set</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-title">Markalar</div>
+          <ul class="footer-links">
+            <li><a href="#" class="footer-link">AltınÇağ</a></li>
+            <li><a href="#" class="footer-link">GümüşSanat</a></li>
+            <li><a href="#" class="footer-link">DiamondLux</a></li>
+            <li><a href="#" class="footer-link">PearlBay</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-title">Yardım</div>
+          <ul class="footer-links">
+            <li><a href="#" class="footer-link">Kargo Bilgisi</a></li>
+            <li><a href="#" class="footer-link">İade Politikası</a></li>
+            <li><a href="#" class="footer-link">Gizlilik Politikası</a></li>
+            <li><a href="#" class="footer-link">Bize Ulaşın</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 TakıButik. Tüm hakları saklıdır. &nbsp;·&nbsp; Her takı, bir hikaye anlatır.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="cart-overlay" id="cartOverlay" onclick="CartManager.closeCart()"></div>
+  <div class="cart-sidebar" id="cartSidebar">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem;padding-bottom:1rem;border-bottom:1px solid rgba(201,168,76,0.2);">
+      <h3 style="font-family:'Playfair Display',serif;color:#F5F0E8;font-size:1.3rem;">Sepetim</h3>
+      <button onclick="CartManager.closeCart()" style="background:transparent;border:none;color:rgba(245,240,232,0.5);font-size:1.5rem;cursor:pointer;transition:color 0.2s;" onmouseover="this.style.color='#F5F0E8'" onmouseout="this.style.color='rgba(245,240,232,0.5)'">×</button>
+    </div>
+    <div id="cartItems" style="flex:1;"></div>
+    <div id="cartFooter"></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

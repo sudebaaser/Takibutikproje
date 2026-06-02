@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer-when-downgrade">
+  <title>Ürün Detayı | TakıButik</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;">
+      <a href="index.html" class="navbar-brand">TakıButik</a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Ana Sayfa</a></li>
+        <li><a href="products.html" class="nav-link">Koleksiyonlar</a></li>
+      </ul>
+      <div class="navbar-actions">
+        <div id="authNav"></div>
+        <button class="btn-ghost" onclick="CartManager.openCart()" style="padding:0.5rem 1rem;">
+          🛒 <span id="cartCount" style="background:#C9A84C;color:#0D0D0D;border-radius:50%;padding:0.1rem 0.4rem;font-size:0.75rem;font-weight:600;margin-left:0.25rem;">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div style="padding-top:80px;min-height:100vh;">
+    <div class="container" style="padding-top:2rem;">
+      <div class="breadcrumb">
+        <a href="index.html">Ana Sayfa</a>
+        <span class="breadcrumb-sep">/</span>
+        <a href="products.html">Ürünler</a>
+        <span class="breadcrumb-sep">/</span>
+        <span id="breadcrumbProduct" style="color:rgba(245,240,232,0.6);">Ürün</span>
+      </div>
+
+      <div class="product-detail-grid" id="productDetail">
+        <div style="color:rgba(245,240,232,0.4);text-align:center;padding:4rem;grid-column:1/-1;">
+          <div class="loading-spinner"></div>
+          <p style="margin-top:1rem;">Ürün yükleniyor...</p>
+        </div>
+      </div>
+
+      <div style="margin-top:4rem;">
+        <div class="product-tabs">
+          <button class="product-tab active" onclick="switchTab(this,'tab-desc')">Açıklama</button>
+          <button class="product-tab" onclick="switchTab(this,'tab-details')">Detaylar</button>
+          <button class="product-tab" onclick="switchTab(this,'tab-return')">İade Politikası</button>
+        </div>
+        <div id="tab-desc" class="tab-content" style="padding:2rem 0;color:rgba(245,240,232,0.7);line-height:1.8;font-size:1rem;"></div>
+        <div id="tab-details" class="tab-content" style="display:none;padding:2rem 0;">
+          <table style="width:100%;border-collapse:collapse;max-width:600px;">
+            <tbody id="productDetailsTable"></tbody>
+          </table>
+        </div>
+        <div id="tab-return" class="tab-content" style="display:none;padding:2rem 0;color:rgba(245,240,232,0.7);line-height:1.8;">
+          <p>Satın aldığınız ürünü <strong style="color:#C9A84C;">14 gün</strong> içinde iade edebilirsiniz. Ürün kullanılmamış ve orijinal ambalajında olmalıdır.</p>
+          <p style="margin-top:1rem;">İade için <a href="mailto:destek@takibutik.com" style="color:#C9A84C;">destek@takibutik.com</a> adresine e-posta gönderebilirsiniz.</p>
+          <ul style="margin-top:1.5rem;list-style:none;line-height:2.2;">
+            <li style="display:flex;align-items:center;gap:0.75rem;"><span style="color:#C9A84C;">✦</span> Ücretsiz iade kargo</li>
+            <li style="display:flex;align-items:center;gap:0.75rem;"><span style="color:#C9A84C;">✦</span> 14 gün iade garantisi</li>
+            <li style="display:flex;align-items:center;gap:0.75rem;"><span style="color:#C9A84C;">✦</span> Orijinal ambalajında olmalıdır</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="margin-top:4rem;margin-bottom:2rem;">
+        <h2 style="font-family:'Playfair Display',serif;font-size:1.8rem;color:#F5F0E8;margin-bottom:0.5rem;">İlgili Ürünler</h2>
+        <div style="width:60px;height:2px;background:#C9A84C;margin-bottom:2rem;"></div>
+        <div class="products-grid" id="relatedProducts"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer" style="margin-top:4rem;">
+    <div class="container"><div class="footer-bottom"><p>© 2024 TakıButik. Tüm hakları saklıdır.</p></div></div>
+  </footer>
+
+  <div class="cart-overlay" id="cartOverlay" onclick="CartManager.closeCart()"></div>
+  <div class="cart-sidebar" id="cartSidebar">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem;padding-bottom:1rem;border-bottom:1px solid rgba(201,168,76,0.2);">
+      <h3 style="font-family:'Playfair Display',serif;color:#F5F0E8;font-size:1.3rem;">Sepetim</h3>
+      <button onclick="CartManager.closeCart()" style="background:transparent;border:none;color:rgba(245,240,232,0.5);font-size:1.5rem;cursor:pointer;">×</button>
+    </div>
+    <div id="cartItems"></div>
+    <div id="cartFooter"></div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/product-detail.js"></script>
+</body>
+</html>
